@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Button, EditButton, EmptyState, ListCard, Pill } from '../../components/ui';
 import { askConfirm, openNameSheet } from '../../components/forms';
-import { deleteTopic, saveTopic } from '../../features/exams/actions';
+import { openReorder } from '../../components/forms/Reorder';
+import { deleteTopic, moveTopic, saveTopic } from '../../features/exams/actions';
 import { ST_LABEL, openTopicStatus } from './TopicStatus';
 import { useExam } from '../../features/exams/useExam';
 import { SubHeader } from '../../components/layout';
@@ -43,7 +44,7 @@ export default function Subject() {
     <div className="ep-page ep-stack">
       <SubHeader title={sub.name} fallback="/exams" />
       <div className="ep-dim" style={{ fontSize: 13 }}>{crumb && crumb + ' · '}{st.done}/{st.topics} પૂર્ણ</div>
-      <div className="ep-row"><Button small variant="primary" icon="plus" onClick={() => openNameSheet({ title: 'નવો ટોપિક', onSave: (n) => saveTopic(sub.id, null, n) })}>ટોપિક</Button></div>
+      <div className="ep-row">{items.length > 1 && <Button small icon="list" onClick={() => openReorder('ટોપિકનો ક્રમ', (x) => subjectTopics(x, sub.id), (tid, dir) => moveTopic(sub.id, tid, dir))}>ક્રમ</Button>}<Button small variant="primary" icon="plus" onClick={() => openNameSheet({ title: 'નવો ટોપિક', onSave: (n) => saveTopic(sub.id, null, n) })}>ટોપિક</Button></div>
       {items.length > 0 && c.toolbar}
       {items.length === 0 ? <EmptyState text="કોઈ ટોપિક નથી" /> : c.list.length === 0 ? c.empty : c.list.map((t) => {
         const k = t.status || 'not_started';

@@ -34,3 +34,5 @@
 .ep-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--surface3);display:grid;place-items:center;border:none;padding:0;overflow:hidden;color:var(--ink);font-weight:700;flex:none;}
 
 .ep-lc-open{cursor:pointer;}.ep-lc-open:active{background:var(--surface2);}
+.ep-rot{transform:rotate(180deg);}
+.ep-off{opacity:.3;pointer-events:none;}

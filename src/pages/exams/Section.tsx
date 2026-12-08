@@ -5,7 +5,8 @@ import { askConfirm, openNameSheet } from '../../components/forms';
 import { navigate, useLocation, useParams } from '../../app/routes/router';
 import { EntCard, useEntControls, type Ent } from '../../features/exams/parts';
 import { childFolders, directSubjects, folderPath, folderSubjectsDeep, statOf } from '../../features/exams/selectors';
-import { deleteFolder, deleteSubject, saveFolder, saveSubject } from '../../features/exams/actions';
+import { openReorder } from '../../components/forms/Reorder';
+import { deleteFolder, deleteSubject, moveSubject, saveFolder, saveSubject } from '../../features/exams/actions';
 import { useExam } from '../../features/exams/useExam';
 
 /* /exams/s/:sid?d=ફોલ્ડર — વિભાગ કે ફોલ્ડરની અંદરના સબફોલ્ડર + વિષય */
@@ -35,7 +36,7 @@ export default function Section() {
     <div className="ep-page ep-stack">
       <SubHeader title={path.length ? path[path.length - 1].name : sec.name} fallback="/exams" />
       {path.length > 0 && <div className="ep-dim" style={{ fontSize: 13 }}>{crumb}</div>}
-      <div className="ep-row"><Button small icon="plus" onClick={addFolder}>ફોલ્ડર</Button><Button small variant="primary" icon="plus" onClick={addSubject}>વિષય</Button></div>
+      <div className="ep-row"><Button small icon="plus" onClick={addFolder}>ફોલ્ડર</Button>{items.filter((x) => x.kind === 'subject').length > 1 && <Button small icon="list" onClick={() => openReorder('વિષયનો ક્રમ', (x) => directSubjects(x, exam.id, sid, fid), (id, dir) => moveSubject(directSubjects(d, exam.id, sid, fid).map((z) => z.id), id, dir))}>ક્રમ</Button>}<Button small variant="primary" icon="plus" onClick={addSubject}>વિષય</Button></div>
       {items.length > 0 && c.toolbar}
       {items.length === 0 ? <EmptyState text="આ જગ્યા ખાલી છે" /> : c.list.length === 0 ? c.empty : c.list.map((e) => <EntCard key={e.kind + e.id} e={e} onOpen={() => open(e)} onEdit={() => edit(e)} />)}
     </div>

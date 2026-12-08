@@ -1,0 +1,33 @@
+.hm-hero{background:var(--surface);border-radius:var(--r-xl);padding:18px;}
+.hm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hm-name{font-size:24px;font-weight:800;}
+.hm-date{color:var(--ink-dim);margin-top:2px;font-size:14px;}
+.hm-ringrow{display:flex;align-items:center;gap:18px;margin-top:14px;}
+.hm-stats{flex:1;}
+.hm-stats>div{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border);}
+.hm-stats>div:last-child{border:none;}
+.hm-stats span{color:var(--ink-dim);}
+.hm-stats b{font-size:22px;}
+.hm-dots{display:flex;justify-content:center;gap:6px;margin-top:12px;}
+.hm-dots i{width:8px;height:8px;border-radius:99px;background:var(--surface3);}
+.hm-dots i.on{width:26px;background:var(--ink);}
+.hm-streak{display:flex;align-items:center;gap:10px;padding:0 4px;}
+.hm-streak span{color:var(--ink-dim);}
+.hm-streak b{font-size:20px;flex:1;}
+.hm-streak em{font-style:normal;font-weight:700;color:var(--ink-dim);}
+.hm-streak em.ok{color:var(--success);}
+.hm-seg{display:flex;background:var(--surface);border-radius:var(--r-pill);padding:5px;}
+.hm-seg button{flex:1;border:none;background:none;color:var(--ink-dim);font-weight:700;font-size:16px;padding:13px;border-radius:var(--r-pill);}
+.hm-seg button.on{background:var(--surface2);color:var(--ink);}
+.hm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.hm-tile{background:var(--surface);border-radius:var(--r-lg);padding:14px 4px;text-align:center;display:flex;flex-direction:column;gap:4px;}
+.hm-tile b{font-size:26px;}
+.hm-tile span{font-size:12px;color:var(--ink-dim);}
+.hm-box{background:var(--surface);border-radius:var(--r-lg);padding:6px 16px;}
+.hm-empty{text-align:center;color:var(--ink-dim);padding:28px 0;}
+.hm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.hm-row:last-child{border:none;}
+.hm-row b{display:block;font-size:16px;}
+.hm-row small{color:var(--ink-dim);font-size:13px;}
+.hm-row i{font-style:normal;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--surface2);}
+.hm-row i.g{color:var(--success);}.hm-row i.y{color:var(--warn);}.hm-row i.r{color:var(--danger);}

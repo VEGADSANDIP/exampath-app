@@ -95,3 +95,14 @@ export function completeTopic(id: string, dates: string[]) {
     (d.studyLogs = d.studyLogs || []).push({ id: uid(), date: todayStr(), subjectId: t.subjectId, chapters: '', notes: '', topicId: id, topicIds: [id], subtopicIds: [] });
   });
 }
+
+/* ---- ક્રમ બદલવો: દેખાતા ભાઈ-ભાંડુઓમાં ઉપર/નીચે (જૂની એપ મુજબ મુખ્ય યાદીમાં બંને જગ્યા અદલાબદલી) ---- */
+function swapIn<T extends { id: string }>(arr: T[], sibs: T[], id: string, dir: -1 | 1) {
+  const pos = sibs.findIndex((x) => x.id === id), nb = sibs[pos + dir];
+  if (pos < 0 || !nb) return;
+  const i1 = arr.findIndex((x) => x.id === id), i2 = arr.findIndex((x) => x.id === nb.id);
+  [arr[i1], arr[i2]] = [arr[i2], arr[i1]];
+}
+export const moveSection = (eid: string, id: string, dir: -1 | 1) => mutate((d) => swapIn(d.sections, d.sections.filter((x) => (x.ex || []).includes(eid)), id, dir));
+export const moveSubject = (sibIds: string[], id: string, dir: -1 | 1) => mutate((d) => swapIn(d.subjects, sibIds.map((i) => d.subjects.find((s) => s.id === i)!).filter(Boolean), id, dir));
+export const moveTopic = (subjectId: string, id: string, dir: -1 | 1) => mutate((d) => swapIn(d.topics, d.topics.filter((t) => t.subjectId === subjectId), id, dir));
