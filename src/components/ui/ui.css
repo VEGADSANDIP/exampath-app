@@ -1,0 +1,34 @@
+/* કોમન બટન */
+.ep-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r-pill);padding:11px 20px;font-weight:600;font-size:15px;background:var(--surface2);color:var(--ink);transition:transform .08s,opacity .15s;}
+.ep-btn:active{transform:scale(.97);}
+.ep-btn[disabled]{opacity:.45;pointer-events:none;}
+.ep-btn-primary{background:var(--primary-bg);color:var(--primary-ink);}
+.ep-btn-ghost{background:transparent;border-color:var(--border);}
+.ep-btn-danger{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger);}
+.ep-btn-block{display:flex;width:100%;}
+.ep-btn-sm{padding:8px 14px;font-size:13px;}
+/* ગોળ આઇકન બટન (બેક, એડિટ પેન્સિલ, બેલ…) */
+.ep-ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:none;background:var(--surface2);color:var(--ink);flex:none;}
+.ep-ib-sm{width:36px;height:36px;}
+.ep-ib:active{transform:scale(.94);}
+/* પિલ / ચિપ */
+.ep-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r-pill);font-size:13px;font-weight:600;background:color-mix(in srgb,var(--tone,var(--tone-neutral)) 16%,transparent);color:var(--tone,var(--ink-dim));}
+.ep-pill-plain{background:var(--surface2);color:var(--ink-dim);}
+/* કાર્ડ */
+.ep-card{background:var(--surface);border-radius:var(--r-lg);padding:var(--pad);}
+.ep-card-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+/* પ્રોગ્રેસ */
+.ep-bar{height:8px;border-radius:var(--r-pill);background:var(--surface3);overflow:hidden;}
+.ep-bar>i{display:block;height:100%;border-radius:inherit;background:var(--success);}
+/* ખાલી */
+.ep-empty{text-align:center;color:var(--ink-dim);padding:28px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+/* લિસ્ટ કાર્ડ — ટેસ્ટ અને ટોપિક બંને માટે એક જ */
+.ep-lc{background:var(--surface);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:10px;}
+.ep-lc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.ep-lc-title{font-size:17px;font-weight:700;}
+.ep-lc-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.ep-lc-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--border);}
+.ep-act{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;font-size:12px;color:var(--ink-dim);position:relative;padding:0;}
+.ep-act .ep-tile{width:100%;height:46px;border-radius:14px;}
+.ep-act b{position:absolute;top:-6px;right:12%;background:var(--ink);color:var(--bg);border-radius:50%;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;}
+.ep-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--surface3);display:grid;place-items:center;border:none;padding:0;overflow:hidden;color:var(--ink);font-weight:700;flex:none;}

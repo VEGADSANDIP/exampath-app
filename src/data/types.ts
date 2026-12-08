@@ -1,0 +1,26 @@
+/* ડેટાનો આકાર — જૂની એપ (v-87) જેવો જ, જેથી જૂનો ડેટા સીધો ચાલે.
+   બધા ફીલ્ડ વૈકલ્પિક રાખ્યા છે (જૂના બેકઅપમાં ન પણ હોય). */
+export interface Exam { id: string; name: string; active?: boolean; date?: string }
+export interface Section { id: string; examId: string; name: string }
+export interface SFolder { id: string; examId?: string; sectionId: string; parentId?: string | null; name: string }
+export interface Subject { id: string; examId: string; sectionId?: string | null; folderId?: string | null; name: string }
+export interface Topic { id: string; subjectId: string; name: string; status?: 'not_started' | 'studying' | 'completed' }
+export interface Question { q: string; opts: string[]; ans?: number | null; star?: boolean }
+export interface Attempt { id: string; date: string; mode: string; pct?: number; correct?: number; total?: number }
+export interface QFolder { id: string; examId: string; parentId?: string | null; name: string; kind?: string }
+export interface QTest {
+  id: string; examId: string; folderId?: string | null; name: string;
+  questions: Question[]; attempts?: Attempt[]; topicIds?: string[]; topicId?: string | null; auto?: boolean;
+}
+export interface Revision { id: string; topicId?: string; subjectId?: string; dueDate?: string; status?: string }
+export interface QRevision { id: string; testId: string; dueDate?: string; status?: string }
+
+export interface AppData {
+  exams: Exam[]; sections: Section[]; sfolders: SFolder[]; subjects: Subject[]; topics: Topic[];
+  qfolders: QFolder[]; qtests: QTest[]; revisions: Revision[]; qrevs?: QRevision[];
+  settings: Record<string, unknown>;
+  [extra: string]: unknown; // જૂના ફીલ્ડ ગુમાવવા નથી
+}
+export const emptyData = (): AppData => ({
+  exams: [], sections: [], sfolders: [], subjects: [], topics: [], qfolders: [], qtests: [], revisions: [], qrevs: [], settings: {},
+});

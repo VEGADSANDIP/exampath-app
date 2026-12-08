@@ -1,0 +1,51 @@
+/* ડિઝાઇન ટોકન — રંગ, અંતર, ખૂણા એક જ જગ્યાએ. થીમ બદલવી હોય તો ફક્ત અહીં. */
+:root, :root[data-theme='dark'] {
+  --bg: #171716;
+  --surface: #211f1e;
+  --surface2: #2b2928;
+  --surface3: #353230;
+  --ink: #f2f1ec;
+  --ink-dim: #a3a09a;
+  --border: #35332f;
+  --primary-bg: #f2f1ec;
+  --primary-ink: #171716;
+  --danger: #ff6b6b;
+  --success: #4fcf8a;
+  --warn: #f5b84c;
+  /* અર્થ પ્રમાણે રંગ (IconTile / Pill) */
+  --tone-test: #6aa8ff;
+  --tone-practice: #4fcf8a;
+  --tone-challenge: #ff9a4d;
+  --tone-read: #b093ff;
+  --tone-revision: #3fd0c9;
+  --tone-danger: #ff6b6b;
+  --tone-neutral: #a3a09a;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+  --gap: 12px;
+  --pad: 16px;
+  --tile: 36px; --tile-lg: 44px;
+  --nav-h: 68px;
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+:root[data-theme='light'] {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface2: #f0eee6;
+  --surface3: #e6e3d8;
+  --ink: #1f1e1d;
+  --ink-dim: #6f6c64;
+  --border: #e3e0d5;
+  --primary-bg: #1f1e1d;
+  --primary-ink: #faf9f5;
+  --danger: #d64545;
+  --success: #1f9d61;
+  --warn: #b7791f;
+  --tone-test: #2f6fe0;
+  --tone-practice: #1f9d61;
+  --tone-challenge: #d9731a;
+  --tone-read: #7d58e0;
+  --tone-revision: #12998f;
+  --tone-danger: #d64545;
+  --tone-neutral: #6f6c64;
+  --shadow: 0 8px 30px rgba(0,0,0,.12);
+}
