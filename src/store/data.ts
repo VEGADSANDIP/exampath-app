@@ -19,7 +19,7 @@ export async function loadData() {
 /* ફેરફાર પછી થોડી વારે (ડિબાઉન્સ) સેવ — દર વખતે આખો ડેટા લખવો ન પડે */
 export function saveSoon() {
   if (timer) clearTimeout(timer);
-  timer = setTimeout(flushSave, 300);
+  timer = setTimeout(flushSave, 600);
 }
 export async function flushSave() {
   if (timer) { clearTimeout(timer); timer = null; }
@@ -28,11 +28,3 @@ export async function flushSave() {
 export async function setData(d: AppData) { dataStore.set({ data: d, status: 'ready' }); await flushSave(); }
 export async function clearData() { dataStore.set({ data: null }); await kvDel(KEY); }
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) void flushSave(); });
-
-/* ડેટા બદલવા: mutate(d => { d.exams[0].active = true }) — નકલ બનાવી, બદલી, સેવ */
-export function mutate(fn: (d: AppData) => void) {
-  const cur = dataStore.get().data; if (!cur) return;
-  const next = structuredClone(cur); fn(next);
-  dataStore.set({ data: next }); saveSoon();
-}
-if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { void flushSave(); });

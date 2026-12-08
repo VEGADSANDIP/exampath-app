@@ -25,14 +25,10 @@
 /* લિસ્ટ કાર્ડ — ટેસ્ટ અને ટોપિક બંને માટે એક જ */
 .ep-lc{background:var(--surface);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:10px;}
 .ep-lc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-.ep-lc-title{font-size:17px;font-weight:700;flex:1;min-width:0;}
+.ep-lc-title{font-size:17px;font-weight:700;}
 .ep-lc-chips{display:flex;flex-wrap:wrap;gap:8px;}
 .ep-lc-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--border);}
 .ep-act{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;font-size:12px;color:var(--ink-dim);position:relative;padding:0;}
 .ep-act .ep-tile{width:100%;height:46px;border-radius:14px;}
 .ep-act b{position:absolute;top:-6px;right:12%;background:var(--ink);color:var(--bg);border-radius:50%;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;}
 .ep-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--surface3);display:grid;place-items:center;border:none;padding:0;overflow:hidden;color:var(--ink);font-weight:700;flex:none;}
-
-.ep-lc-open{cursor:pointer;}.ep-lc-open:active{background:var(--surface2);}
-.ep-rot{transform:rotate(180deg);}
-.ep-off{opacity:.3;pointer-events:none;}

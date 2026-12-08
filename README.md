@@ -1,4 +1,4 @@
-# ExamPath (React + TypeScript) – Phase 2
+# ExamPath (React + TypeScript) – Phase 1
 મોબાઇલથી સ્ટેપ:
 1. GitHub માં નવું repository બનાવો (Public), નામ દા.ત. exampath-app.
 2. Add file → Create new file → નામમાં `.github/workflows/deploy.yml` લખો, અલગ મોકલેલી deploy.yml ની બધી લીટીઓ paste કરી Commit કરો.
