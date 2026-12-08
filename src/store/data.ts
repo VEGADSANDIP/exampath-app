@@ -19,7 +19,7 @@ export async function loadData() {
 /* ફેરફાર પછી થોડી વારે (ડિબાઉન્સ) સેવ — દર વખતે આખો ડેટા લખવો ન પડે */
 export function saveSoon() {
   if (timer) clearTimeout(timer);
-  timer = setTimeout(flushSave, 600);
+  timer = setTimeout(flushSave, 300);
 }
 export async function flushSave() {
   if (timer) { clearTimeout(timer); timer = null; }
@@ -35,3 +35,4 @@ export function mutate(fn: (d: AppData) => void) {
   const next = structuredClone(cur); fn(next);
   dataStore.set({ data: next }); saveSoon();
 }
+if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { void flushSave(); });

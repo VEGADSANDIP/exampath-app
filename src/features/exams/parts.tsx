@@ -1,6 +1,7 @@
 /* અભ્યાસના પેજોના કોમન ભાગ: કાર્ડ, સર્ચ/ફિલ્ટર/ક્રમ, પરીક્ષા બદલવાની શીટ */
 import { useMemo } from 'react';
-import { Button, ListCard, Pill, ProgressBar } from '../../components/ui';
+import { Button } from '../../components/ui';
+import { MiniStats, ProgressCard } from '../../components/ui/progress';
 import { FilterButton, FilterEmpty, SearchBar, useFilterSheet } from '../../components/filter';
 import { useUrlParam } from '../../hooks/usePageMemory';
 import { activeCount, chips, decodeFilter, encodeFilter, matchText, pair, passes, type FilterDef, type SortRow } from '../search-filter/engine';
@@ -9,26 +10,20 @@ import { closeSheet, openSheet } from '../../store/ui';
 import { mutate } from '../../store/data';
 import type { AppData } from '../../data/types';
 import type { Stat } from './selectors';
-import { IconTile } from '../../icons';
 
-const tone = (p: number) => (p >= 70 ? 'practice' : p >= 40 ? 'challenge' : 'danger') as 'practice' | 'challenge' | 'danger';
 
 /* વિભાગ / ફોલ્ડર / વિષય — ત્રણેનું એક જ કાર્ડ */
 export interface Ent { id: string; name: string; kind: 'section' | 'folder' | 'subject'; stat: Stat }
-export function EntCard({ e, onOpen }: { e: Ent; onOpen: () => void }) {
+export function EntCard({ e, onOpen, onEdit }: { e: Ent; onOpen: () => void; onEdit?: () => void }) {
   const s = e.stat;
+  const sub = e.kind === 'subject' ? `${s.done}/${s.topics} ચેપ્ટર પૂર્ણ` : `${s.subjects} વિષય · ${s.done}/${s.topics} ચેપ્ટર પૂર્ણ`;
   return (
-    <ListCard title={e.name} onOpen={onOpen}
-      badge={<Pill tone={s.topics ? tone(s.pct) : undefined}>{Math.round(s.pct)}%</Pill>}
-      edit={<IconTile name={e.kind === 'subject' ? 'exams' : 'folder'} tone="read" />}
-      chips={<>
-        {e.kind !== 'subject' && <Pill>{s.subjects} વિષય</Pill>}
-        <Pill>{s.done}/{s.topics} ટોપિક</Pill>
-        {s.revPend > 0 && <Pill tone="revision" icon="revision">{s.revPend} રિવિઝન બાકી</Pill>}
-        {s.tests > 0 && <Pill tone="test" icon="test">{s.tests} ટેસ્ટ</Pill>}
-      </>}>
-      <ProgressBar pct={s.pct} />
-    </ListCard>
+    <ProgressCard pct={s.pct} title={(e.kind === 'subject' ? '' : '📂 ') + e.name} sub={sub} onOpen={onOpen} onEdit={onEdit}
+      details={<>
+        <MiniStats items={e.kind === 'subject' ? [[s.topics, 'કુલ ચેપ્ટર'], [s.done, 'પૂર્ણ ચેપ્ટર'], [s.topics - s.done, 'બાકી ચેપ્ટર']] : [[s.subjects, 'વિષય'], [s.done, 'પૂર્ણ ચેપ્ટર'], [s.topics - s.done, 'બાકી ચેપ્ટર']]} />
+        <MiniStats items={[[s.revTot, 'કુલ રિવિઝન'], [s.revDone, 'પૂર્ણ રિવિઝન'], [s.revTot - s.revDone, 'બાકી રિવિઝન']]} />
+        <MiniStats items={[[s.tests, 'જોડાયેલી ટેસ્ટ'], [s.withT, 'ટેસ્ટ વાળા ટોપિક'], [s.topics - s.withT, 'ટેસ્ટ વગરના']]} />
+      </>} />
   );
 }
 

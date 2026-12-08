@@ -1,0 +1,17 @@
+.ep-pc{background:var(--surface);border-radius:var(--r-lg);padding:14px;cursor:pointer;}
+.ep-pc:active{background:var(--surface2);}
+.ep-pc-head{display:flex;align-items:center;gap:12px;}
+.ep-ring{flex:none;}
+.ep-pc-body{flex:1;min-width:0;}
+.ep-pc-t{font-size:17px;font-weight:700;line-height:1.3;word-break:break-word;}
+.ep-pc-s{font-size:13px;color:var(--ink-dim);margin-top:2px;}
+.ep-pc-go{color:var(--ink-dim);font-size:22px;flex:none;}
+.ep-pc-det{margin-top:10px;}
+.ep-pc-det summary{list-style:none;text-align:center;font-size:13px;font-weight:600;color:var(--ink-dim);padding:6px;cursor:pointer;}
+.ep-pc-det summary::-webkit-details-marker{display:none;}
+.ep-pc-det[open] summary{color:var(--ink);}
+.ep-pc-dbody{display:flex;flex-direction:column;gap:8px;}
+.ep-mini{display:grid;gap:8px;}
+.ep-mini>div{background:var(--surface2);border-radius:var(--r-md);padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;}
+.ep-mini b{font-size:18px;}
+.ep-mini span{font-size:11.5px;color:var(--ink-dim);}

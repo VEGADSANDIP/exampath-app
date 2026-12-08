@@ -25,7 +25,7 @@
 /* લિસ્ટ કાર્ડ — ટેસ્ટ અને ટોપિક બંને માટે એક જ */
 .ep-lc{background:var(--surface);border-radius:var(--r-lg);padding:var(--pad);display:flex;flex-direction:column;gap:10px;}
 .ep-lc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-.ep-lc-title{font-size:17px;font-weight:700;}
+.ep-lc-title{font-size:17px;font-weight:700;flex:1;min-width:0;}
 .ep-lc-chips{display:flex;flex-wrap:wrap;gap:8px;}
 .ep-lc-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:10px;border-top:1px solid var(--border);}
 .ep-act{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;font-size:12px;color:var(--ink-dim);position:relative;padding:0;}

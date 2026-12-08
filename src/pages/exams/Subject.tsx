@@ -1,7 +1,10 @@
 import { useMemo } from 'react';
-import { EmptyState, ListCard, Pill } from '../../components/ui';
+import { Button, EditButton, EmptyState, ListCard, Pill } from '../../components/ui';
+import { askConfirm, openNameSheet } from '../../components/forms';
+import { deleteTopic, saveTopic } from '../../features/exams/actions';
+import { ST_LABEL, openTopicStatus } from './TopicStatus';
+import { useExam } from '../../features/exams/useExam';
 import { SubHeader } from '../../components/layout';
-import { dataStore } from '../../store/data';
 import { useParams } from '../../app/routes/router';
 import { chips, pair, type FilterDef, type SortRow } from '../../features/search-filter/engine';
 import { useListControls } from '../../features/exams/parts';
@@ -10,7 +13,7 @@ import { byName } from '../../utils/text';
 import type { Topic } from '../../data/types';
 
 type T = Topic & { tests: number; rev: number };
-const ST = { completed: ['પૂર્ણ', 'practice'], studying: ['ચાલુ', 'challenge'], not_started: ['શરૂ નથી', 'danger'] } as const;
+const TONE = { completed: 'practice', studying: 'challenge', not_started: 'danger' } as const;
 const DEFS: FilterDef<T>[] = [
   pair('link', 'ટેસ્ટ જોડાયેલી', 'ટેસ્ટ નથી', (t) => t.tests > 0),
   pair('rev', 'રિવિઝન બાકી', 'રિવિઝન બાકી નથી', (t) => t.rev > 0),
@@ -28,7 +31,7 @@ const sortFn = (s: string) => (a: T, b: T) =>
 /* /exams/sub/:id — વિષયના ટોપિક */
 export default function Subject() {
   const { id } = useParams();
-  const d = dataStore.use((s) => s.data);
+  const { d, exam } = useExam();
   const sub = d?.subjects.find((x) => x.id === id);
   const items = useMemo<T[]>(() => (d && id ? subjectTopics(d, id).map((t) => ({ ...t, tests: topicTests(d, t.id), rev: topicRevPending(d, t.id) })) : []), [d, id]);
   const c = useListControls(items, DEFS, SORTS, sortFn);
@@ -40,11 +43,14 @@ export default function Subject() {
     <div className="ep-page ep-stack">
       <SubHeader title={sub.name} fallback="/exams" />
       <div className="ep-dim" style={{ fontSize: 13 }}>{crumb && crumb + ' · '}{st.done}/{st.topics} પૂર્ણ</div>
+      <div className="ep-row"><Button small variant="primary" icon="plus" onClick={() => openNameSheet({ title: 'નવો ટોપિક', onSave: (n) => saveTopic(sub.id, null, n) })}>ટોપિક</Button></div>
       {items.length > 0 && c.toolbar}
       {items.length === 0 ? <EmptyState text="કોઈ ટોપિક નથી" /> : c.list.length === 0 ? c.empty : c.list.map((t) => {
-        const [label, tone] = ST[t.status || 'not_started'];
+        const k = t.status || 'not_started';
         return (
-          <ListCard key={t.id} title={t.name} badge={<Pill tone={tone}>{label}</Pill>}
+          <ListCard key={t.id} title={t.name}
+            badge={<button type="button" className="ep-pill" style={{ ['--tone' as string]: `var(--tone-${TONE[k]})`, border: 'none' }} onClick={() => openTopicStatus(t, exam)}>{ST_LABEL[k]}</button>}
+            edit={<EditButton onClick={() => openNameSheet({ title: 'ટોપિક એડિટ', initial: t.name, onSave: (n) => saveTopic(sub.id, t.id, n), onDelete: () => askConfirm('ડિલીટ કરવું છે? આ ટોપિકના સબ-ટોપિક, રિવિઝન, અભ્યાસ-લોગ સંદર્ભ પણ સાફ થશે.', () => deleteTopic(t.id), { danger: true, yes: 'ડિલીટ' }) })} />}
             chips={<>{t.rev > 0 && <Pill tone="revision" icon="revision">{t.rev} રિવિઝન બાકી</Pill>}{t.tests > 0 && <Pill tone="test" icon="test">{t.tests} ટેસ્ટ</Pill>}</>} />
         );
       })}

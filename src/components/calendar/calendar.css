@@ -1,0 +1,8 @@
+.ep-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.ep-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.ep-cal-grid .wd{font-style:normal;text-align:center;font-size:12px;color:var(--ink-dim);}
+.ep-cal-grid button{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:var(--surface2);color:var(--ink);font-size:14px;}
+.ep-cal-grid button.today{border-color:var(--ink-dim);}
+.ep-cal-grid button.on{background:var(--primary-bg);color:var(--primary-ink);font-weight:700;}
+.ep-cal-grid button.done{background:color-mix(in srgb,var(--success) 40%,transparent);}
+.ep-cal-grid button:disabled{opacity:.3;}

@@ -38,7 +38,7 @@ export const directSubjects = (d: AppData, eid: string, sid: string, folderId: s
   sectionSubjects(d, eid, sid).filter((s) => (s.folderId || null) === folderId);
 
 /* પ્રગતિ-આંકડા (વિભાગ / ફોલ્ડર / વિષય — ત્રણેમાં એક જ) */
-export interface Stat { subjects: number; topics: number; done: number; studying: number; pct: number; revPct: number; revPend: number; tests: number }
+export interface Stat { revTot: number; revDone: number; withT: number; subjects: number; topics: number; done: number; studying: number; pct: number; revPct: number; revPend: number; tests: number }
 export function statOf(d: AppData, subs: Subject[]): Stat {
   const ids = new Set(subs.map((s) => s.id));
   const topics = d.topics.filter((t) => ids.has(t.subjectId));
@@ -49,7 +49,8 @@ export function statOf(d: AppData, subs: Subject[]): Stat {
   const rTot = revs.length + base, rDone = revs.filter((r) => r.status === 'completed').length + base;
   const tset = new Set(topics.map((t) => t.id));
   const tests = d.qtests.filter((q) => (q.topicIds || []).some((x) => tset.has(x))).length;
-  return { subjects: subs.length, topics: topics.length, done, studying, pct: topics.length ? (done / topics.length) * 100 : 0,
+  const withT = topics.filter((t) => d.qtests.some((q) => (q.topicIds || []).includes(t.id))).length;
+  return { revTot: rTot, revDone: rDone, withT, subjects: subs.length, topics: topics.length, done, studying, pct: topics.length ? (done / topics.length) * 100 : 0,
     revPct: rTot ? (rDone / rTot) * 100 : 0, revPend: revs.filter((r) => r.status === 'pending').length, tests };
 }
 export const topicTests = (d: AppData, tid: string) => d.qtests.filter((q) => (q.topicIds || []).includes(tid)).length;
