@@ -38,10 +38,10 @@ export function EmptyState({ text, action }: { text: string; action?: ReactNode 
 
 /* ટેસ્ટ અને ટોપિક — બંને માટે એક જ કાર્ડ (માથે નામ + ટકા, વચ્ચે ચિપ્સ, નીચે એક્શન) */
 export interface CardAction { icon: IconName; label: string; tone: Tone; count?: number; onClick?: () => void }
-export function ListCard({ title, badge, chips, actions }: { title: string; badge?: ReactNode; chips?: ReactNode; actions?: CardAction[] }) {
+export function ListCard({ title, badge, chips, actions, onOpen, edit, children }: { title: string; badge?: ReactNode; chips?: ReactNode; actions?: CardAction[]; onOpen?: () => void; edit?: ReactNode; children?: ReactNode }) {
   return (
-    <article className="ep-lc">
-      <div className="ep-lc-head"><div className="ep-lc-title">{title}</div>{badge}</div>
+    <article className={`ep-lc ${onOpen ? 'ep-lc-open' : ''}`} onClick={onOpen}>
+      <div className="ep-lc-head"><div className="ep-lc-title">{title}</div>{badge}{edit}</div>{children}
       {chips && <div className="ep-lc-chips">{chips}</div>}
       {actions && actions.length > 0 && (
         <div className="ep-lc-acts">

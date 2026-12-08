@@ -28,3 +28,10 @@ export async function flushSave() {
 export async function setData(d: AppData) { dataStore.set({ data: d, status: 'ready' }); await flushSave(); }
 export async function clearData() { dataStore.set({ data: null }); await kvDel(KEY); }
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) void flushSave(); });
+
+/* ડેટા બદલવા: mutate(d => { d.exams[0].active = true }) — નકલ બનાવી, બદલી, સેવ */
+export function mutate(fn: (d: AppData) => void) {
+  const cur = dataStore.get().data; if (!cur) return;
+  const next = structuredClone(cur); fn(next);
+  dataStore.set({ data: next }); saveSoon();
+}
